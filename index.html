@@ -37,7 +37,7 @@ h2{font-size:clamp(26px,3.6vw,36px)}
 .btn.fill{background:var(--accent);color:#fff}.btn:hover{text-decoration:underline}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .tags span{font-size:13px;padding:3px 11px;border-radius:99px;background:var(--sand)}
-.tags .award{background:var(--navy);color:#fff}
+.tags .award{background:#E5B53A;color:var(--ink);font-weight:700}
 .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -166,10 +166,22 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 @media(max-width:860px){.tl{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.tl{grid-template-columns:1fr 1fr;gap:8px;scroll-margin-top:120px}.tl button,.tl [aria-selected=true]{padding:11px 12px}.tl button b{font-size:15.5px}.tl button span{font-size:13px}.ex{grid-template-columns:1fr}.hint span{display:block;margin:0}}
 @media print{.nx,.hint{display:none}}
+#field summary{justify-content:flex-start}
+/* tabs that look pressable */
+.tl button{display:flex;flex-direction:column;border-color:var(--accent);box-shadow:0 3px 0 var(--accent);transition:transform .12s,box-shadow .12s}
+.tl button:hover{background:var(--soft);transform:translateY(-2px);box-shadow:0 5px 0 var(--accent)}.tl button:active{transform:translateY(3px);box-shadow:none}
+.tl button i{align-self:flex-start;margin-top:auto;padding:3px 12px;border-radius:99px;background:var(--accent);color:#fff;font:700 13px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif}.tl button i::before{content:"보기 →"}
+.tl button span{margin-bottom:12px}
+.tl [aria-selected=true],.tl [aria-selected=true]:hover{box-shadow:none;transform:none}.tl [aria-selected=true] i{background:#fff;color:var(--navy)}.tl [aria-selected=true] i::before{content:"보는 중 ↓"}
+.tp{margin-top:14px;padding:22px;border:1.5px solid var(--navy);border-radius:14px}
+summary{align-items:center}summary::before,details[open] summary::before{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:25px}
+details>div{padding-left:58px}
+@media(max-width:600px){.tp{padding:16px 14px}.tl button:last-child{grid-column:1/-1}details>div{padding-left:18px}summary{position:relative;padding-left:50px;justify-content:flex-start}summary::before{position:absolute;left:14px;top:13px}}
+@media print{.tl button i{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b>박하영</b><nav aria-label="페이지 이동"><a href="#story">이야기</a><a href="#joseon">조선논술대전</a><a href="#pickcu">PickCU</a><a href="#field">현장 경험</a><a href="#more">다른 프로젝트</a><a href="#skills">역량</a><a href="#cv">이력</a></nav></div></header>
+<header><div class="wrap"><b>박하영</b><nav aria-label="페이지 이동"><a href="#story">이야기</a><a href="#field">현장 경험</a><a href="#joseon">조선논술대전</a><a href="#pickcu">영양 편의점</a><a href="#more">다른 프로젝트</a><a href="#skills">역량</a><a href="#cv">이력</a></nav></div></header>
 <main>
 
 <div class="hero"><div class="wrap">
@@ -182,7 +194,7 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 <div class="car" role="region" aria-roledescription="슬라이드" aria-label="프로젝트 둘러보기">
 <div class="view"><div class="track" id="track">
 <div class="slide"><div class="pic"><img src="images/joseon-app.jpg" alt="조선논술대전 앱 화면 4장"></div><div class="txt"><small>대표 프로젝트 · 최우수상</small><h2>조선논술대전</h2><p>학생이 직접 쓰고 고치게 돕는 논술 학습 앱</p><a href="#joseon">기획 과정 보기</a></div></div>
-<div class="slide"><div class="pic"><img src="images/pickcu-app.jpg" alt="PickCU 앱 화면 3장"></div><div class="txt"><small>추천 서비스</small><h2>PickCU 영양 편의점</h2><p>상황과 예산을 말하면 편의점 상품 조합을 추천하는 서비스</p><a href="#rules">추천 기준 보기</a></div></div>
+<div class="slide"><div class="pic"><img src="images/pickcu-app.jpg" alt="영양 편의점 앱 화면 3장"></div><div class="txt"><small>추천 서비스</small><h2>영양 편의점</h2><p>상황과 예산을 말하면 편의점 상품 조합을 추천하는 서비스</p><a href="#rules">추천 기준 보기</a></div></div>
 <div class="slide"><div class="pic"><img src="images/nutripick.jpg" alt="NutriPick 추천 결과 화면"></div><div class="txt"><small>개인 프로젝트</small><h2>NutriPick</h2><p>건강 목표에 맞는 가공식품을 이유와 함께 비교하는 웹</p><a href="#more">프로젝트 보기</a></div></div>
 <div class="slide"><div class="pic"><img src="images/claimguard.jpg" alt="ClaimGuard 분석 결과 화면"></div><div class="txt"><small>팀 프로젝트</small><h2>ClaimGuard Vision</h2><p>보험 청구 사진의 심사 순서를 정하도록 돕는 화면</p><a href="#more">프로젝트 보기</a></div></div>
 <div class="slide"><div class="pic"><img src="images/restaurant.jpg" alt="서울시 음식점 생존 예측 화면"></div><div class="txt"><small>데이터 분석</small><h2>서울시 음식점 생존 예측</h2><p>공공데이터 53만 행으로 영업 지속 가능성을 살펴본 분석</p><a href="#more">프로젝트 보기</a></div></div>
@@ -195,22 +207,35 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 <h2>현장에서 시작해 직접 만들어 확인하기까지</h2>
 <p class="lead">현장에서 들은 불편을 자료로 확인하고, 기획서와 실제 서비스로 옮깁니다.</p>
 <div class="flow">
-<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><small>현장</small><h3>학생과 학부모의 니즈</h3><ul><li>학원 세 곳에서 상담과 수업</li><li>하루 약 100건 문의 응대</li><li>반복 민원을 기준을 세워 해결</li></ul></div>
+<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><small>현장</small><h3>학생과 학부모의 니즈</h3><ul><li>학원 세 곳에서 상담과 수업</li><li>현장에서 들은 불편이 기획의 출발점</li></ul></div>
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><small>데이터</small><h3>통계로 수요 읽기</h3><ul><li>통계학 전공</li><li>사회조사분석사 2급, SQLD</li><li>설문, 표본조사, 데이터 조회</li></ul></div>
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15l5-5 4 3 6-7M15 6h5v5"/></svg><small>경영</small><h3>운영과 비용 이해</h3><ul><li>회계학 복수전공</li><li>세무회계 학습</li><li>유지할 수 있는 운영 방식 고민</li></ul></div>
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM13 7l4 4"/></svg><small>기획과 구현</small><h3>기획하고 만들어 확인</h3><ul><li>요구사항 정의서, 정책서, Figma</li><li>AI 기능을 앱으로 구현</li><li>최종 프로젝트 최우수상</li></ul></div>
 </div></div></section>
 
+<section id="field"><div class="wrap">
+<h2>학원에서 배운 학생과 학부모의 니즈</h2>
+<p class="lead">학원 세 곳에서 배운 점을 논술 학습 앱 조선논술대전과 상품 조합 추천 서비스 영양 편의점에 담았습니다. 항목을 누르면 자세한 이야기가 열립니다.</p>
+<ol class="line">
+<li><time>2024.05 ~ 2024.12</time><h3>디와이비최선어학원 고객지원팀</h3><p>학부모 · 학생 문의를 하루 평균 약 100건 응대하고, 테스트 결과에 맞는 커리큘럼과 강사를 안내했습니다. 수강료 결제, 시험 감독, 셔틀 운행 조율도 맡았습니다.</p>
+<details id="match"><summary>테스트 결과로 맞는 수업과 강사 연결</summary><div><p>테스트를 본 뒤 앞으로 어떻게 공부할지, 어떤 강사의 수업을 들을지 묻는 문의가 많았습니다. 학생별 테스트 결과를 확인해 수준과 필요에 맞는 커리큘럼을 안내하고, 알맞은 강사의 수업으로 연결했습니다. 학생의 상황을 먼저 파악한 뒤 알맞은 교육을 제안하는 경험을 쌓았고, 상황과 예산에 맞는 상품 조합을 추천하는 <a href="#pickcu">영양 편의점</a> 기획에 담았습니다.</p></div></details>
+<details id="shuttle"><summary>반복되는 셔틀 민원을 기준으로 해결</summary><div><p>학부모는 아파트 앞 정차를, 기사님은 대로변 승차를 원했습니다. 양쪽 이유를 듣고 안전과 편의성을 고려해 정차할 수 있는 지점을 정해 안내하자 민원이 원만히 풀렸습니다. 불만 뒤에는 저마다 이유가 있다는 점을 배웠고, <a href="#joseon">조선논술대전</a>도 만들기 전에 무엇이 불편한지부터 조사했습니다.</p></div></details></li>
+<li><time>2023.12 ~ 2024.04</time><h3>러셀 메가스터디 조교</h3><p>시험 감독, 학부모 · 학생 응대, 운영 관리를 맡았습니다.</p>
+<details><summary>학생 출석률 100%</summary><div><p>학생들이 한 명도 빠짐없이 학원에 출석하도록 관리해 출석률 100%를 만들었습니다. 배움은 꾸준히 나올 때 이어진다는 점을 배웠고, 매주 월요일 새 논제로 학생이 꾸준히 찾아오게 하는 <a href="#weekly">과거시험 운영 계획</a>에 담았습니다.</p></div></details></li>
+<li><time>2021.12 ~ 2022.11</time><h3>플랜지에듀 맞춤 클리닉 수업</h3><p>중1~3, 고1 수학을 학년별 약 15명씩 맡았고, 전 학년의 수학 평균 점수를 모두 올렸습니다.</p>
+<details><summary>학생마다 다른 오답을 맞춤 문제로</summary><div><p>학생마다 틀리는 문제가 달라, 학생별 오답을 모아 문제를 직접 만들고 두 번씩 확인했습니다. 답을 알려 주는 것보다 틀린 부분을 다시 풀게 하는 것이 중요하다는 점을 배웠고, <a href="#joseon">조선논술대전</a>의 고쳐 쓰기 단계에 담았습니다.</p></div></details></li>
+</ol></div></section>
+
 <section id="joseon"><div class="wrap">
 <div class="ph"><div><h2>조선논술대전</h2><p class="lead">학생이 직접 쓰고 고치게 돕는 논술 학습 앱</p>
 <div class="tags"><span class="award">DAIVE 1기 최종 프로젝트 최우수상</span><span>2인 팀</span><span>2026.11 ~ 12</span></div></div>
-<div class="btns"><a class="btn fill" href="https://github.com/hayoung-create/Joseon_Essay_Contest" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://hayoung-create.github.io/Joseon_Essay_Contest/#demo" target="_blank" rel="noopener">시연 영상</a><a class="btn" href="https://hayoung-create.github.io/Joseon_Essay_Contest/" target="_blank" rel="noopener">프로젝트 페이지</a></div></div>
+<div class="btns"><a class="btn fill" href="https://github.com/hayoung-create/Joseon_Essay_Contest" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.youtube.com/watch?v=zldbZWeGY7I" target="_blank" rel="noopener">홍보 영상</a><a class="btn" href="https://hayoung-create.github.io/Joseon_Essay_Contest/#demo" target="_blank" rel="noopener">시연 영상</a><a class="btn" href="https://hayoung-create.github.io/Joseon_Essay_Contest/" target="_blank" rel="noopener">프로젝트 페이지</a></div></div>
 <div class="sum">
 <div><b>문제</b><p>글은 AI에 맡기는 학생이 많은데, 논술을 배울 곳은 멀고 비쌉니다.</p></div>
 <div><b>기획</b><p>AI가 도울 범위를 정하고, 쓰기부터 고쳐 쓰기까지 한 흐름으로 묶었습니다.</p></div>
 <div><b>결과</b><p>논제 추천, 손글씨 답안, 메모봇을 앱에 연결해 최우수상을 받았습니다.</p></div>
 </div>
-<p class="mine"><b>제가 맡은 일</b> 시장조사, 문제 정의, 학습 흐름, 메모봇 정책, 논제 추천 · 손글씨 인식 · 메모봇 개발과 배포 <b>팀원</b> 채점, 훈장님 수업, 배포</p>
+<p class="mine"><b>제가 맡은 일</b> 시장조사, 문제 정의, 학습 흐름, 메모봇 정책, 논제 추천 · 손글씨 인식 · 메모봇 개발과 배포, 홍보 · 시연 영상 제작 <b>팀원</b> 채점, 훈장님 수업, 배포</p>
 
 <div class="tabs"><div class="tl" role="tablist" aria-label="조선논술대전 자세히 보기"></div>
 <div class="tp" data-t="문제와 학습 흐름" data-h="왜 만들었고 어떻게 배우나">
@@ -258,7 +283,7 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 <div class="table"><table class="stack"><thead><tr><th>한계</th><th>원인</th><th>개선 계획</th></tr></thead><tbody>
 <tr><td>틀린 글자를 그대로 읽는 비율 80%</td><td>직접 쓴 사진 5장으로만 시험</td><td>어둡거나 기울어진 사진을 모아 다시 시험하고, 헷갈리는 글자를 확인 화면에 표시</td></tr>
 <tr><td>메모봇이 질문 30개 중 7개에 답하지 못함</td><td>사전과 위키백과에서 근거를 찾지 못함</td><td>답하지 못한 질문을 모아 낱말 설명 콘텐츠로 제작</td></tr>
-<tr><td>실제 학생의 이용 기록이 없음</td><td>개발 직후 단계</td><td><a href="https://dongguk-career.vercel.app/?view=projects&role=education" target="_blank" rel="noopener">프로젝트 체험관</a>에서 의견을 모으고 고쳐 쓰기 완료율 측정</td></tr>
+<tr><td>학생 의견을 모으기 시작한 단계</td><td>최근 <a href="https://dongguk-career.vercel.app/?view=projects" target="_blank" rel="noopener">프로젝트 체험관</a>에 공개</td><td>학생들이 직접 써 보고 남긴 의견을 반영해 개선하고, 고쳐 쓰기 완료율 측정</td></tr>
 </tbody></table></div></div>
 
 <div class="tp" data-t="개발과 성능" data-h="직접 만들고 측정한 결과">
@@ -274,8 +299,8 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 </div></div></section>
 
 <section id="pickcu"><div class="wrap">
-<div class="ph"><div><h2>PickCU 영양 편의점</h2><p class="lead">상황과 예산을 말하면 CU 상품 조합 다섯 개를 추천하는 서비스</p>
-<div class="tags"><span>4인 팀</span><span>2026.11</span></div></div>
+<div class="ph"><div><h2>영양 편의점</h2><p class="lead">상황과 예산을 말하면 CU 상품 조합 다섯 개를 추천하는 서비스</p>
+<div class="tags"><span>PickCU</span><span>4인 팀</span><span>2026.11</span></div></div>
 <div class="btns"><a class="btn fill" href="https://github.com/hayoung-create/PickCU" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://hayoung-create.github.io/PickCU/#demo" target="_blank" rel="noopener">시연 영상</a><a class="btn" href="https://hayoung-create.github.io/PickCU/" target="_blank" rel="noopener">프로젝트 페이지</a></div></div>
 <div class="sum">
 <div><b>문제</b><p>목적과 예산에 맞추려면 성분표를 보고 가격을 직접 더해야 합니다.</p></div>
@@ -283,7 +308,7 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 <div><b>결과</b><p>처음 보는 240문장의 조건 해석 정확도 85.8%로 목표 80%를 넘었습니다.</p></div>
 </div>
 <p class="mine"><b>제가 맡은 일</b> 최종 기획, 자연어 처리(추천 조건 해석, 모델 학습과 평가), 시연 영상 제작 <b>함께한 일</b> 프론트엔드 화면</p>
-<div class="tabs"><div class="tl" role="tablist" aria-label="PickCU 자세히 보기"></div>
+<div class="tabs"><div class="tl" role="tablist" aria-label="영양 편의점 자세히 보기"></div>
 <div class="tp" data-t="문제와 추천 흐름" data-h="왜 만들었고 어떻게 쓰나">
 <h3>한 문장이 추천이 되기까지</h3>
 <ol class="steps"><li><b>종류 고르기</b>간편식사, 음료 등</li><li><b>한 문장 쓰기</b>평소 말투 그대로</li><li><b>뜻 해석</b>영양 조건과 예산</li><li><b>상품 찾기</b>예산에 맞는 후보</li><li><b>조합 추천</b>상위 5개와 합계</li><li><b>별점 남기기</b>다음 순위에 반영</li></ol>
@@ -343,25 +368,12 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 <div class="tags"><span>QLoRA</span><span>Hugging Face</span><span>Python</span></div></div>
 </div></div></section>
 
-<section id="field"><div class="wrap">
-<h2>학원에서 배운 학생과 학부모의 니즈</h2>
-<p class="lead">세 곳에서 만난 불편이 프로젝트의 문제 정의로 이어졌습니다.</p>
-<ol class="line">
-<li><time>2024.05 ~ 2024.12</time><h3>디와이비최선어학원 고객지원팀</h3><p>학부모 · 학생 문의를 하루 평균 약 100건 응대하고, 테스트 결과에 맞는 커리큘럼과 강사를 안내했습니다. 수강료 결제, 시험 감독, 셔틀 운행 조율도 맡았습니다.</p>
-<div class="lesson" id="match"><b>테스트 결과로 맞는 수업과 강사 연결</b><p>테스트를 본 뒤 앞으로 어떻게 공부할지, 어떤 강사의 수업을 들을지 묻는 문의가 많았습니다. 학생별 테스트 결과를 확인해 수준과 필요에 맞는 커리큘럼을 안내하고, 알맞은 강사의 수업으로 연결했습니다. 학생의 상황을 먼저 파악한 뒤 알맞은 교육을 제안하는 경험을 쌓았고, 상황과 예산에 맞는 상품 조합을 추천하는 <a href="#pickcu">PickCU</a> 기획에 담았습니다.</p></div>
-<div class="lesson" id="shuttle"><b>반복되는 셔틀 민원을 기준으로 해결</b><p>학부모는 아파트 앞 정차를, 기사님은 대로변 승차를 원했습니다. 양쪽 이유를 듣고 안전과 편의성을 고려해 정차할 수 있는 지점을 정해 안내하자 민원이 원만히 풀렸습니다. 불만 뒤에는 저마다 이유가 있다는 점을 배웠고, <a href="#joseon">조선논술대전</a>도 만들기 전에 무엇이 불편한지부터 조사했습니다.</p></div></li>
-<li><time>2023.12 ~ 2024.04</time><h3>러셀 메가스터디 조교</h3><p>시험 감독, 학부모 · 학생 응대, 운영 관리를 맡았습니다.</p>
-<div class="lesson"><b>학생 출석률 100%</b><p>학생들이 한 명도 빠짐없이 학원에 출석하도록 관리해 출석률 100%를 만들었습니다. 배움은 꾸준히 나올 때 이어진다는 점을 배웠고, 매주 월요일 새 논제로 학생이 꾸준히 찾아오게 하는 <a href="#weekly">과거시험 운영 계획</a>에 담았습니다.</p></div></li>
-<li><time>2021.12 ~ 2022.11</time><h3>플랜지에듀 맞춤 클리닉 수업</h3><p>중1~3, 고1 수학을 학년별 약 15명씩 맡았고, 전 학년의 수학 평균 점수를 모두 올렸습니다.</p>
-<div class="lesson"><b>학생마다 다른 오답을 맞춤 문제로</b><p>학생마다 틀리는 문제가 달라, 학생별 오답을 모아 문제를 직접 만들고 두 번씩 확인했습니다. 답을 알려 주는 것보다 틀린 부분을 다시 풀게 하는 것이 중요하다는 점을 배웠고, <a href="#joseon">조선논술대전</a>의 고쳐 쓰기 단계에 담았습니다.</p></div></li>
-</ol></div></section>
-
 <section id="more"><div class="wrap">
 <h2>다른 프로젝트</h2>
 <div class="grid small">
-<article class="card"><img class="shot" src="images/claimguard.jpg" loading="lazy" alt="ClaimGuard 분석 결과 화면"><h3>ClaimGuard Vision</h3><p>보험 청구 사진의 수정 흔적을 분석해 먼저 볼 사진을 제안합니다. 심사 화면 설계와 구현을 맡았습니다.</p><p class="src">4인 팀 · 2026.09</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/ClaimGuard" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://hayoung-create.github.io/ClaimGuard/#demo" target="_blank" rel="noopener">시연 영상</a></div></article>
-<article class="card"><img class="shot" src="images/nutripick.jpg" loading="lazy" alt="NutriPick 추천 결과 화면"><h3>NutriPick</h3><p>건강 목표마다 다른 기준으로 식품에 점수를 매기고, 추천 이유와 영양성분을 비교해 보여 줍니다.</p><p class="src">개인 · 2026.10 · Cursor 활용</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/food_recommend" target="_blank" rel="noopener">GitHub</a></div></article>
-<article class="card"><img class="shot" src="images/restaurant.jpg" loading="lazy" alt="서울시 음식점 생존 예측 화면"><h3>서울시 음식점 생존 예측</h3><p>공공데이터 53만 행을 정리하고 세 모델을 비교해, 지역과 업종별 영업 지속 가능성을 보여 줍니다.</p><p class="src">팀 프로젝트 · 전처리, 모델 비교, 화면</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/restaurant_survival" target="_blank" rel="noopener">GitHub</a></div></article>
+<article class="card"><img class="shot" src="images/nutripick.jpg" loading="lazy" alt="NutriPick 추천 결과 화면"><h3>NutriPick</h3><p>건강 목표마다 다른 기준으로 식품에 점수를 매기고, 추천 이유와 영양성분을 비교해 보여 줍니다.</p><p class="src">개인 · 2026.10 · Cursor 활용</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/food_recommend" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://food-recommend-alpha.vercel.app/" target="_blank" rel="noopener">서비스 써 보기</a></div></article>
+<article class="card"><img class="shot" src="images/claimguard.jpg" loading="lazy" alt="ClaimGuard 분석 결과 화면"><h3>ClaimGuard Vision</h3><p>보험 청구 사진의 수정 흔적을 분석해 먼저 볼 사진을 제안합니다. 심사 화면 설계와 구현을 맡았습니다.</p><p class="src">4인 팀 · 2026.09</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/ClaimGuard" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://hayoung-create.github.io/ClaimGuard/#demo" target="_blank" rel="noopener">시연 영상</a><a class="btn" href="https://hayoung-create.github.io/ClaimGuard/" target="_blank" rel="noopener">프로젝트 페이지</a></div></article>
+<article class="card"><img class="shot" src="images/restaurant.jpg" loading="lazy" alt="서울시 음식점 생존 예측 화면"><h3>서울시 음식점 생존 예측</h3><p>공공데이터 53만 행을 정리하고 세 모델을 비교해, 지역과 업종별 영업 지속 가능성을 보여 줍니다.</p><p class="src">팀 프로젝트 · 전처리, 모델 비교, 화면</p><div class="btns"><a class="btn" href="https://github.com/hayoung-create/restaurant_survival" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://hayoung-create.github.io/restaurant_survival/" target="_blank" rel="noopener">프로젝트 페이지</a></div></article>
 </div></div></section>
 
 <section id="skills"><div class="wrap">
@@ -389,12 +401,13 @@ details>div{padding:0 18px 16px 44px;font-size:15px}
 {
 document.querySelectorAll('.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
 document.querySelectorAll('.tabs').forEach((w,g)=>{const l=w.querySelector('.tl'),ps=[...w.querySelectorAll('.tp')];
-const bs=ps.map((p,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${p.dataset.t}</b><span>${p.dataset.h}</span>`;b.id=`tab-${g}-${k}`;p.id=p.id||`panel-${g}-${k}`;b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);l.append(b);return b});
+const bs=ps.map((p,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${p.dataset.t}</b><span>${p.dataset.h}</span><i aria-hidden="true"></i>`;b.id=`tab-${g}-${k}`;p.id=p.id||`panel-${g}-${k}`;b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);l.append(b);return b});
 w.show=n=>ps.forEach((p,k)=>{p.hidden=k!==n;bs[k].setAttribute('aria-selected',k===n);bs[k].tabIndex=k===n?0:-1});
-bs.forEach((b,k)=>{b.onclick=()=>w.show(k);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+bs.length)%bs.length;w.show(n);bs[n].focus()}}});ps.forEach((p,k)=>{if(ps[k+1]){const x=document.createElement("button");x.type="button";x.className="nx";x.innerHTML=`<span>다음 내용</span><b>${ps[k+1].dataset.t} →</b>`;x.onclick=()=>{w.show(k+1);l.scrollIntoView();bs[k+1].focus({preventScroll:true})};p.append(x)}});l.insertAdjacentHTML("beforebegin",`<p class="hint">눌러서 자세히 보기 <span>${ps.length}가지 내용이 있습니다</span></p>`);w.show(0)});
-const reveal=h=>{const el=h.length>1&&document.getElementById(h.slice(1)),p=el&&el.closest('.tp');if(p){const w=p.closest('.tabs');w.show([...w.querySelectorAll('.tp')].indexOf(p));el.scrollIntoView()}};
+bs.forEach((b,k)=>{b.onclick=()=>w.show(k);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+bs.length)%bs.length;w.show(n);bs[n].focus()}}});l.insertAdjacentHTML("beforebegin",`<p class="hint">궁금한 내용을 골라 보세요 <span>버튼을 누르면 아래 내용이 바뀝니다</span></p>`);w.show(0)});
+const reveal=h=>{const el=h.length>1&&document.getElementById(h.slice(1)),p=el&&el.closest('.tp');if(el&&el.tagName==='DETAILS')el.open=true;if(p){const w=p.closest('.tabs');w.show([...w.querySelectorAll('.tp')].indexOf(p));el.scrollIntoView()}};
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>reveal(a.getAttribute('href')))));
 reveal(location.hash);
+addEventListener('beforeprint',()=>document.querySelectorAll('#field details').forEach(d=>d.open=true));
 const track=document.getElementById('track'),slides=[...track.children],pos=document.getElementById('pos');let i=0;
 const go=n=>{i=(n+slides.length)%slides.length;track.style.transform=`translateX(${-100*i}%)`;slides.forEach((s,k)=>s.inert=k!==i);pos.textContent=`${i+1} / ${slides.length}`};
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
