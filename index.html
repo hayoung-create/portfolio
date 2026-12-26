@@ -179,6 +179,14 @@ details>div{padding-left:58px}
 @media(max-width:600px){.tl button:last-child{grid-column:1/-1}details>div{padding-left:18px}summary{position:relative;padding-left:50px;justify-content:flex-start}summary::before{position:absolute;left:14px;top:13px}}
 @media(max-width:389px),(min-width:601px) and (max-width:760px),(min-width:961px) and (max-width:1099px){.small .btns{gap:4px}.small .btn{padding:8px 7px;font-size:13px}}
 @media print{.tl button i{display:none}}
+header nav [aria-current]{color:var(--accent);font-weight:700;box-shadow:inset 0 -2px var(--accent)}
+.toc{display:none;position:fixed;right:max(12px,calc((100vw - 1040px)/4 - 66px));top:50%;transform:translateY(-50%);z-index:15;flex-direction:column;gap:0;overflow:visible;margin:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 4px;font-size:14px;line-height:1.4;white-space:nowrap}
+.toc a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);background:var(--bg)}
+.toc [aria-current]{color:var(--accent);font-weight:700}.toc [aria-current]::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px rgba(185,67,43,.2)}
+@media(min-width:1140px){.toc{display:flex}}
+@media(min-width:1140px) and (max-width:1349px){.toc a{position:relative;padding:9px 8px}.toc span{position:absolute;right:30px;padding:4px 12px;border-radius:99px;background:var(--navy);color:#fff;opacity:0;pointer-events:none}.toc a:hover span,.toc a:focus-visible span{opacity:1}}
+@media print{.toc{display:none}}
 </style>
 </head>
 <body>
@@ -415,6 +423,11 @@ document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('nex
 let x=null;track.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 track.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)go(i+(d<0?1:-1));x=null});
 go(0);
+const top=document.querySelector('header nav'),toc=document.createElement('nav');toc.className='toc';toc.setAttribute('aria-label','목차');
+[...top.children].forEach(a=>{const c=document.createElement('a'),s=document.createElement('span');c.href=a.getAttribute('href');s.textContent=a.textContent;c.append(s);toc.append(c)});document.querySelector('header').after(toc);
+const secs=[...top.children].map(a=>document.querySelector(a.getAttribute('href')));let cur=-2;
+const spy=()=>{let n=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=innerHeight*.35)n=k});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;[top,toc].forEach(v=>[...v.children].forEach((a,k)=>k===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')));const a=top.children[Math.max(n,0)];top.scrollTo({left:a.offsetLeft-top.offsetLeft-(top.clientWidth-a.offsetWidth)/2})};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 const box=document.getElementById('box'),big=document.getElementById('big');
 document.querySelectorAll('img.shot').forEach(m=>{m.tabIndex=0;m.setAttribute('role','button');const o=()=>{big.src=m.src;big.alt=m.alt;box.showModal()};m.onclick=o;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
 document.getElementById('close').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
